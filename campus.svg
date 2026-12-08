@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-labelledby="campusTitle campusDesc">
+  <title id="campusTitle">Riverside College campus</title>
+  <desc id="campusDesc">A flat illustration of the college main building with a flag, two trees and three students standing outside.</desc>
+
+  <!-- Sky -->
+  <rect width="640" height="420" fill="#e8f1fb"/>
+
+  <!-- Sun and clouds -->
+  <circle cx="548" cy="72" r="34" fill="#f3dfb8"/>
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="150" cy="80" rx="46" ry="18"/>
+    <ellipse cx="186" cy="70" rx="34" ry="16"/>
+    <ellipse cx="430" cy="52" rx="40" ry="15"/>
+  </g>
+
+  <!-- Ground -->
+  <rect y="330" width="640" height="90" fill="#dfe7f1"/>
+  <ellipse cx="120" cy="352" rx="180" ry="34" fill="#d5e2ee"/>
+  <ellipse cx="520" cy="356" rx="200" ry="36" fill="#d5e2ee"/>
+
+  <!-- Main building -->
+  <rect x="180" y="150" width="280" height="180" fill="#ffffff" stroke="#d8dee7" stroke-width="2"/>
+  <polygon points="160,150 480,150 440,104 200,104" fill="#1d5fa8"/>
+
+  <!-- Flag on the roof -->
+  <rect x="318" y="60" width="3" height="46" fill="#5a6878"/>
+  <polygon points="321,62 360,72 321,82" fill="#1d5fa8"/>
+
+  <!-- Columns -->
+  <g fill="#eef3f9" stroke="#d8dee7" stroke-width="2">
+    <rect x="196" y="176" width="20" height="118"/>
+    <rect x="256" y="176" width="20" height="118"/>
+    <rect x="364" y="176" width="20" height="118"/>
+    <rect x="424" y="176" width="20" height="118"/>
+  </g>
+
+  <!-- Windows -->
+  <g fill="#cfe0f5">
+    <rect x="222" y="176" width="30" height="34" rx="3"/>
+    <rect x="388" y="176" width="30" height="34" rx="3"/>
+  </g>
+
+  <!-- Door -->
+  <rect x="302" y="240" width="56" height="90" rx="4" fill="#123a63"/>
+  <circle cx="348" cy="288" r="3" fill="#e8f1fb"/>
+
+  <!-- Steps -->
+  <rect x="286" y="330" width="88" height="10" fill="#cfd9e6"/>
+  <rect x="274" y="340" width="112" height="10" fill="#c3cfdf"/>
+  <rect x="262" y="350" width="136" height="10" fill="#b8c6d8"/>
+
+  <!-- Tree on the left -->
+  <g>
+    <rect x="96" y="300" width="10" height="40" fill="#b58f6a"/>
+    <circle cx="101" cy="286" r="34" fill="#8fb8a4"/>
+    <circle cx="78" cy="300" r="22" fill="#a3c7b5"/>
+    <circle cx="124" cy="300" r="22" fill="#a3c7b5"/>
+  </g>
+
+  <!-- Tree on the right -->
+  <g>
+    <rect x="580" y="306" width="9" height="36" fill="#b58f6a"/>
+    <circle cx="584" cy="292" r="30" fill="#8fb8a4"/>
+    <circle cx="564" cy="306" r="20" fill="#a3c7b5"/>
+    <circle cx="604" cy="306" r="20" fill="#a3c7b5"/>
+  </g>
+
+  <!-- Student 1 -->
+  <g>
+    <ellipse cx="150" cy="392" rx="22" ry="5" fill="#c9d6e4"/>
+    <circle cx="150" cy="336" r="10" fill="#e8b98f"/>
+    <rect x="137" y="348" width="26" height="30" rx="8" fill="#1d5fa8"/>
+    <rect x="140" y="376" width="8" height="16" rx="4" fill="#24303d"/>
+    <rect x="152" y="376" width="8" height="16" rx="4" fill="#24303d"/>
+  </g>
+
+  <!-- Student 2 -->
+  <g>
+    <ellipse cx="500" cy="392" rx="22" ry="5" fill="#c9d6e4"/>
+    <circle cx="500" cy="336" r="10" fill="#c98d63"/>
+    <rect x="487" y="348" width="26" height="30" rx="8" fill="#2f8f6f"/>
+    <rect x="490" y="376" width="8" height="16" rx="4" fill="#24303d"/>
+    <rect x="502" y="376" width="8" height="16" rx="4" fill="#24303d"/>
+    <rect x="514" y="356" width="13" height="18" rx="2" fill="#ffffff" stroke="#d8dee7"/>
+  </g>
+
+  <!-- Student 3 -->
+  <g>
+    <ellipse cx="545" cy="390" rx="20" ry="5" fill="#c9d6e4"/>
+    <circle cx="545" cy="340" r="9" fill="#e8b98f"/>
+    <rect x="533" y="351" width="24" height="26" rx="8" fill="#4a86c8"/>
+    <rect x="536" y="375" width="7" height="15" rx="3" fill="#24303d"/>
+    <rect x="547" y="375" width="7" height="15" rx="3" fill="#24303d"/>
+  </g>
+</svg>

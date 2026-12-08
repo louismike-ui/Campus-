@@ -1,0 +1,859 @@
+/* ==========================================================
+   CampusConnect - Student Information Website
+   File   : style.css  (one shared stylesheet for all 5 pages)
+   Project: Design and Development of a Student Information
+            Website Using HTML and CSS
+   Note   : The code is kept short, simple and commented so that
+            a first-year student can read and explain it easily.
+   Colours: blue, white and light grey
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. COLOUR VARIABLES
+   All the main colours are stored here. To change the whole
+   colour scheme, only these lines need to be edited.
+   ---------------------------------------------------------- */
+:root {
+  --blue-dark:  #123a63;   /* headings, footer, page banners */
+  --blue:       #1d5fa8;   /* main brand colour, buttons     */
+  --blue-soft:  #e8f1fb;   /* light blue backgrounds         */
+  --grey-bg:    #f4f6f9;   /* light grey section background  */
+  --grey-line:  #d8dee7;   /* borders                        */
+  --text:       #24303d;   /* normal body text               */
+  --text-soft:  #5a6878;   /* secondary text                 */
+  --white:      #ffffff;
+  --radius:     8px;       /* one rounded corner size        */
+}
+
+
+/* ----------------------------------------------------------
+   2. BASIC RESET AND PAGE DEFAULTS
+   ---------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background-color: var(--white);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* A visible outline when using the keyboard to move around */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #8fc0f0;
+  outline-offset: 2px;
+}
+
+/* The container keeps content centred and stops it from
+   stretching too wide on large screens */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+/* ----------------------------------------------------------
+   3. HEADER AND NAVIGATION (same on every page)
+   ---------------------------------------------------------- */
+.site-header {
+  background-color: var(--white);
+  border-bottom: 3px solid var(--blue);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+/* Logo: a blue square with a letter plus the website name */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--blue-dark);
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--blue);
+  color: var(--white);
+  border-radius: 10px;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.logo-text strong {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.logo-text small {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+/* Navigation menu */
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.main-nav a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.main-nav a:hover {
+  background-color: var(--blue-soft);
+  color: var(--blue-dark);
+  text-decoration: none;
+}
+
+/* The .active class shows which page the visitor is on */
+.main-nav a.active {
+  background-color: var(--blue);
+  color: var(--white);
+}
+
+
+/* ----------------------------------------------------------
+   4. BUTTONS
+   ---------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--blue);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background-color: var(--blue-dark);
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background-color: var(--white);
+  border-color: var(--blue);
+  color: var(--blue-dark);
+}
+
+.btn-secondary:hover {
+  background-color: var(--blue-soft);
+  text-decoration: none;
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 0.88rem;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Centre the buttons (used under the section headings) */
+.btn-group.centered {
+  justify-content: center;
+}
+
+/* Adds space above a heading that follows some other content */
+.spaced-top {
+  margin-top: 22px;
+}
+
+
+/* ----------------------------------------------------------
+   5. TEXT HELPERS
+   ---------------------------------------------------------- */
+.eyebrow {
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.lead {
+  font-size: 1.08rem;
+}
+
+/* A small coloured label, used to mark sample information */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 10px;
+  border: 1px solid #f0d9b5;
+  border-radius: 999px;
+  background-color: #fff4e5;
+  color: #8a5300;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+/* Blue message box (used for notes and tips) */
+.note {
+  margin-bottom: 26px;
+  padding: 14px 18px;
+  border-left: 4px solid var(--blue);
+  border-radius: 6px;
+  background-color: var(--blue-soft);
+  color: var(--blue-dark);
+  font-size: 0.92rem;
+}
+
+
+/* ----------------------------------------------------------
+   6. HERO SECTION (Home page only)
+   ---------------------------------------------------------- */
+.hero {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--grey-line);
+  background-color: var(--blue-soft);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero h1 {
+  margin-bottom: 14px;
+  font-size: 2.2rem;
+  line-height: 1.25;
+  color: var(--blue-dark);
+}
+
+.hero p {
+  margin-bottom: 10px;
+  color: var(--text-soft);
+}
+
+.hero-figure {
+  padding: 12px;
+  border: 1px solid var(--grey-line);
+  border-radius: var(--radius);
+  background-color: var(--white);
+}
+
+
+/* ----------------------------------------------------------
+   7. PAGE BANNER (top of the inner pages)
+   ---------------------------------------------------------- */
+.page-banner {
+  padding: 40px 0;
+  background-color: var(--blue-dark);
+  color: var(--white);
+}
+
+.page-banner h1 {
+  margin-bottom: 6px;
+  font-size: 2rem;
+}
+
+.page-banner p {
+  max-width: 720px;
+  color: #cfe0f5;
+}
+
+
+/* ----------------------------------------------------------
+   8. SECTIONS AND HEADINGS
+   ---------------------------------------------------------- */
+.section {
+  padding: 56px 0;
+}
+
+.section-alt {
+  background-color: var(--grey-bg);
+}
+
+/* Centred section heading with a short blue underline */
+.section-head {
+  max-width: 660px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.section-head h2 {
+  font-size: 1.65rem;
+  color: var(--blue-dark);
+}
+
+.section-head h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 10px auto 0;
+  border-radius: 2px;
+  background-color: var(--blue);
+}
+
+.section-head p {
+  margin-top: 12px;
+  color: var(--text-soft);
+}
+
+/* Two equal columns: text on one side, image or card on the other */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.split-text h2 {
+  margin-bottom: 12px;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--blue-dark);
+}
+
+.split-text p {
+  margin-bottom: 12px;
+  color: var(--text-soft);
+}
+
+
+/* ----------------------------------------------------------
+   9. CARDS AND GRIDS
+   ---------------------------------------------------------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card-grid.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid var(--grey-line);
+  border-top: 4px solid var(--blue);
+  border-radius: var(--radius);
+  background-color: var(--white);
+  box-shadow: 0 2px 6px rgba(18, 58, 99, 0.06);
+}
+
+.card h3 {
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+  color: var(--blue-dark);
+}
+
+.card p {
+  margin-bottom: 16px;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Round badge with letters, for example "01" or "CS" */
+.card-badge {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background-color: var(--blue-soft);
+  color: var(--blue-dark);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.course-meta {
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+
+/* ----------------------------------------------------------
+   10. SIMPLE LISTS
+   ---------------------------------------------------------- */
+/* A list with small blue squares instead of normal bullets */
+.list {
+  margin: 6px 0 4px;
+  list-style: none;
+}
+
+.list li {
+  position: relative;
+  margin-bottom: 10px;
+  padding-left: 24px;
+  color: var(--text-soft);
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: var(--blue);
+}
+
+/* Numbered list inside the objectives card */
+.objectives ol {
+  padding-left: 22px;
+}
+
+.objectives li {
+  margin-bottom: 12px;
+  color: var(--text-soft);
+}
+
+.objectives li::marker {
+  font-weight: 700;
+  color: var(--blue);
+}
+
+/* Latest notices list */
+.notice-list {
+  margin-top: 6px;
+  list-style: none;
+}
+
+.notice-list li {
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--grey-line);
+  font-size: 0.93rem;
+  color: var(--text-soft);
+}
+
+.notice-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.notice-list strong {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue-dark);
+}
+
+/* Opening hours rows (contact page) */
+.hours-list {
+  margin-top: 6px;
+  list-style: none;
+}
+
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--grey-line);
+  font-size: 0.93rem;
+  color: var(--text-soft);
+}
+
+.hours-list li:last-child {
+  border-bottom: none;
+}
+
+.hours-list span:last-child {
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+
+/* ----------------------------------------------------------
+   11. SMALL STATISTICS ROW (About page)
+   ---------------------------------------------------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.stat {
+  padding: 20px 14px;
+  border: 1px solid var(--grey-line);
+  border-radius: var(--radius);
+  background-color: var(--white);
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.6rem;
+  color: var(--blue);
+}
+
+.stat span {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+
+/* ----------------------------------------------------------
+   12. FORMS (Registration and Contact pages)
+   ---------------------------------------------------------- */
+.form-card {
+  padding: 28px;
+  border: 1px solid var(--grey-line);
+  border-radius: var(--radius);
+  background-color: var(--white);
+  box-shadow: 0 2px 6px rgba(18, 58, 99, 0.06);
+}
+
+fieldset {
+  margin-bottom: 26px;
+  padding: 20px;
+  border: 1px solid var(--grey-line);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+}
+
+/* Two columns of fields that become one column on phones */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 22px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* .full makes a field span the whole width of the form */
+.form-row.full {
+  grid-column: 1 / -1;
+}
+
+label,
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+.required {
+  color: #b3261e;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--grey-line);
+  border-radius: 6px;
+  background-color: var(--white);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(29, 95, 168, 0.15);
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* Radio buttons sit next to each other, not underneath */
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding-top: 4px;
+}
+
+.radio-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.radio-row input {
+  width: auto;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.hint {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+/* Contact page: form on the left, opening hours on the right */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+address {
+  font-style: normal;
+}
+
+
+/* ----------------------------------------------------------
+   13. FOOTER (same on every page)
+   ---------------------------------------------------------- */
+.site-footer {
+  padding-top: 44px;
+  background-color: var(--blue-dark);
+  color: #d7e3f2;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 34px;
+}
+
+.site-footer h3 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  color: var(--white);
+}
+
+.site-footer p,
+.site-footer li {
+  font-size: 0.92rem;
+  color: #c6d6ea;
+}
+
+.site-footer p {
+  margin-bottom: 10px;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: #c6d6ea;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+}
+
+.footer-bottom {
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 0.84rem;
+  text-align: center;
+  color: #a9c0da;
+}
+
+
+/* ----------------------------------------------------------
+   14. RESPONSIVE DESIGN (media queries)
+   ---------------------------------------------------------- */
+
+/* Tablets and small laptops */
+@media (max-width: 900px) {
+  .hero-inner,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .card-grid,
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 640px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .main-nav ul {
+    gap: 4px;
+    justify-content: center;
+  }
+
+  .main-nav a {
+    padding: 7px 10px;
+    font-size: 0.88rem;
+  }
+
+  .hero {
+    padding: 36px 0;
+  }
+
+  .hero h1 {
+    font-size: 1.65rem;
+  }
+
+  .page-banner {
+    padding: 30px 0;
+  }
+
+  .page-banner h1 {
+    font-size: 1.55rem;
+  }
+
+  .section {
+    padding: 40px 0;
+  }
+
+  /* Everything becomes a single column on a phone */
+  .card-grid,
+  .card-grid.two,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* The four small statistics stay in two columns */
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-card {
+    padding: 20px;
+  }
+
+  fieldset {
+    padding: 16px;
+  }
+
+  /* Buttons fill the width so they are easy to tap */
+  .btn-group,
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn-group .btn,
+  .form-actions .btn {
+    width: 100%;
+  }
+}
